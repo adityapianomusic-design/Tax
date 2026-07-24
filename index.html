@@ -1,0 +1,580 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aditya | Tax & Accounting Specialist</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-dark: #080c14;
+            --card-bg: rgba(18, 26, 43, 0.7);
+            --primary-cyan: #00f3ff;
+            --secondary-purple: #a855f7;
+            --accent-green: #10b981;
+            --text-light: #f3f4f6;
+            --text-gray: #9ca3af;
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Styling */
+        .glass-box {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .glass-box:hover {
+            transform: translateY(-4px);
+            border-color: rgba(0, 243, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* DYNAMIC CLICK COLOUR OUTLINE & GLOW EFFECT */
+        .interactive-element.active-glow,
+        .glass-box.active-glow,
+        .btn-glow.active-glow {
+            border: 2px solid var(--primary-cyan) !important;
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.6), 
+                        inset 0 0 15px rgba(168, 85, 247, 0.4) !important;
+            animation: pulseOutline 1.5s infinite alternate;
+        }
+
+        @keyframes pulseOutline {
+            0% {
+                border-color: var(--primary-cyan);
+                box-shadow: 0 0 15px rgba(0, 243, 255, 0.6), inset 0 0 10px rgba(0, 243, 255, 0.2);
+            }
+            100% {
+                border-color: var(--secondary-purple);
+                box-shadow: 0 0 30px rgba(168, 85, 247, 0.8), inset 0 0 20px rgba(168, 85, 247, 0.4);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 90%;
+            max-width: 1200px;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary-cyan), var(--secondary-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-gray);
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-cyan);
+        }
+
+        /* Buttons */
+        .btn-neon {
+            background: linear-gradient(135deg, var(--primary-cyan), var(--secondary-purple));
+            color: #000;
+            font-weight: 700;
+            padding: 12px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon:hover {
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+            transform: scale(1.03);
+            color: #fff;
+        }
+
+        .btn-outline {
+            border: 2px solid var(--primary-cyan);
+            color: var(--primary-cyan);
+            background: transparent;
+            padding: 10px 24px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary-cyan);
+            color: #000;
+            box-shadow: 0 0 15px var(--primary-cyan);
+        }
+
+        /* Sections General */
+        section {
+            padding: 120px 20px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.3rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title span {
+            color: var(--primary-cyan);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 90vh;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-text h3 {
+            color: var(--secondary-purple);
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.8rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero-text p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .stat-card {
+            padding: 15px 25px;
+            text-align: center;
+            flex: 1;
+        }
+
+        .stat-card h4 {
+            font-size: 1.8rem;
+            color: var(--primary-cyan);
+        }
+
+        /* About Section */
+        .about-card {
+            padding: 40px;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: var(--text-gray);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .skill-item {
+            padding: 15px;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--text-light);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            padding: 30px;
+        }
+
+        .service-card i {
+            font-size: 2.5rem;
+            color: var(--primary-cyan);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* Calculator Widget Section */
+        .calc-section {
+            padding: 40px;
+            margin-top: 40px;
+        }
+
+        .calc-options {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .calc-box {
+            padding: 15px;
+            text-align: center;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info-item {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 15px;
+        }
+
+        .contact-info-item i {
+            font-size: 1.8rem;
+            color: var(--primary-cyan);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #fff;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-gray);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 60px;
+        }
+
+        @media (max-width: 900px) {
+            .hero, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <nav class="glass-box interactive-element">
+        <div class="logo">Aditya<span style="color:#fff;">.Tax</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#estimator">Cost Estimator</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+        <a href="#contact" class="btn-outline interactive-element">Hire Me</a>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-text">
+            <h3>Tax Consultant & Accounting Expert</h3>
+            <h1>Aditya</h1>
+            <p>B.Com student specializing in GST Compliance, Income Tax Filing, Bookkeeping & Financial Documentation. Delivering high accuracy & timely compliance for businesses and professionals.</p>
+            
+            <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                <a href="https://wa.me/919235691506?text=Hi%20Aditya,%20I%20want%20tax/accounting%20consultation" target="_blank" class="btn-neon interactive-element">
+                    <i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp
+                </a>
+                <a href="#contact" class="btn-outline interactive-element">Get Quotation</a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-card glass-box interactive-element">
+                    <h4>100%</h4>
+                    <p style="font-size:0.85rem; color: var(--text-gray);">Accuracy & Timely</p>
+                </div>
+                <div class="stat-card glass-box interactive-element">
+                    <h4>GST & ITR</h4>
+                    <p style="font-size:0.85rem; color: var(--text-gray);">Filing Support</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-box interactive-element" style="padding: 40px; text-align: center;">
+            <i class="fa-solid fa-file-invoice-dollar" style="font-size: 5rem; color: var(--primary-cyan); margin-bottom: 20px;"></i>
+            <h3>Fast & Reliable Compliance</h3>
+            <p style="color: var(--text-gray); font-size: 0.95rem; margin-top: 10px;">Helping startups, shops, and individuals organize their accounts seamlessly.</p>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2 class="section-title">About <span>Me</span></h2>
+        <div class="about-card glass-box interactive-element">
+            <p>
+                I am a <strong>B.Com student</strong> with practical experience in <strong>GST, Income Tax Return (ITR) filing, bookkeeping, billing, and business documentation</strong>. I enjoy helping individuals and businesses manage their tax and accounting work accurately and on time.
+            </p>
+            <p style="margin-top: 15px;">
+                I believe in <strong>accuracy, professionalism, and timely service</strong>. I am always interested in learning new skills and working with businesses, startups, and professionals who need reliable accounting and tax support.
+            </p>
+
+            <h4 style="color: #fff; margin-top: 30px;">Core Skills & Competencies:</h4>
+            <div class="skills-grid">
+                <div class="skill-item glass-box interactive-element">GST Registration & Filing</div>
+                <div class="skill-item glass-box interactive-element">Income Tax Return (ITR)</div>
+                <div class="skill-item glass-box interactive-element">Bookkeeping & Ledgers</div>
+                <div class="skill-item glass-box interactive-element">Billing Management</div>
+                <div class="skill-item glass-box interactive-element">Business Documentation</div>
+                <div class="skill-item glass-box interactive-element">Basic Accounting</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services">
+        <h2 class="section-title">Services I <span>Provide</span></h2>
+        <div class="services-grid">
+
+            <div class="service-card glass-box interactive-element">
+                <i class="fa-solid fa-calculator"></i>
+                <h3>Income Tax Return (ITR)</h3>
+                <p>Accurate ITR filing for salaried, individual professionals, and small business owners with maximum tax optimization.</p>
+            </div>
+
+            <div class="service-card glass-box interactive-element">
+                <i class="fa-solid fa-receipt"></i>
+                <h3>GST Registration & Filing</h3>
+                <p>New GST registration setup and hassle-free monthly/quarterly GSTR filing without missing due dates.</p>
+            </div>
+
+            <div class="service-card glass-box interactive-element">
+                <i class="fa-solid fa-book-bookmark"></i>
+                <h3>Bookkeeping & Accounting</h3>
+                <p>Systematic record-keeping, ledger maintenance, and profit/loss statements for clean financial tracking.</p>
+            </div>
+
+            <div class="service-card glass-box interactive-element">
+                <i class="fa-solid fa-file-invoice"></i>
+                <h3>Billing & Documentation</h3>
+                <p>Creating customized tax invoices, bills, salary certificates, and managing professional billing operations.</p>
+            </div>
+
+            <div class="service-card glass-box interactive-element">
+                <i class="fa-solid fa-building"></i>
+                <h3>Business Registration Support</h3>
+                <p>Proprietorship, MSME/Udyam setup, and necessary regulatory registration guidance for new startups.</p>
+            </div>
+
+            <div class="service-card glass-box interactive-element">
+                <i class="fa-solid fa-folder-open"></i>
+                <h3>Digital Business Documentation</h3>
+                <p>Digitizing physical records, maintaining digital compliance folders, and structured cloud backups.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ADVANCED INTERACTIVE ESTIMATOR WIDGET -->
+    <section id="estimator">
+        <h2 class="section-title">Quick Service <span>Estimator</span></h2>
+        <div class="calc-section glass-box interactive-element">
+            <p style="text-align: center; color: var(--text-gray);">Select the services you need to get an instant estimated range:</p>
+            
+            <div class="calc-options">
+                <div class="calc-box glass-box interactive-element" onclick="toggleService(this, 1000)">
+                    <i class="fa-solid fa-check-circle" style="color:var(--text-gray)"></i>
+                    <h5 style="margin-top:8px;">ITR Filing</h5>
+                </div>
+                <div class="calc-box glass-box interactive-element" onclick="toggleService(this, 1500)">
+                    <i class="fa-solid fa-check-circle" style="color:var(--text-gray)"></i>
+                    <h5 style="margin-top:8px;">GST Filing</h5>
+                </div>
+                <div class="calc-box glass-box interactive-element" onclick="toggleService(this, 2000)">
+                    <i class="fa-solid fa-check-circle" style="color:var(--text-gray)"></i>
+                    <h5 style="margin-top:8px;">Bookkeeping</h5>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 20px;">
+                <h4>Estimated Value: <span id="total-price" style="color: var(--primary-cyan);">₹0</span></h4>
+                <a href="https://wa.me/919235691506?text=Hi%20Aditya,%20I%20want%20to%20discuss%20my%20service%20requirements." target="_blank" class="btn-neon interactive-element" style="margin-top: 15px;">Book Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2 class="section-title">Connect With <span>Me</span></h2>
+        <div class="contact-grid">
+
+            <div>
+                <div class="contact-info-item glass-box interactive-element">
+                    <i class="fa-solid fa-phone"></i>
+                    <div>
+                        <h4>Call / WhatsApp</h4>
+                        <p style="color: var(--text-gray);">+91 9235691506</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item glass-box interactive-element">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div>
+                        <h4>Email Address</h4>
+                        <p style="color: var(--text-gray);">aditya.taxpractine@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-info-item glass-box interactive-element">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <div>
+                        <h4>Qualification</h4>
+                        <p style="color: var(--text-gray);">B.Com Student & Tax Practitioner</p>
+                    </div>
+                </div>
+
+                <a href="mailto:aditya.taxpractine@gmail.com" class="btn-neon interactive-element" style="width: 100%; justify-content: center; margin-top: 10px;">
+                    <i class="fa-solid fa-download"></i> Request Resume via Email
+                </a>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="glass-box interactive-element" style="padding: 30px;">
+                <h3 style="margin-bottom: 20px;">Send Direct Message</h3>
+                <form onsubmit="handleFormSubmit(event)">
+                    <input type="text" class="form-input interactive-element" placeholder="Your Name" required>
+                    <input type="email" class="form-input interactive-element" placeholder="Your Email or Phone" required>
+                    <textarea class="form-input interactive-element" rows="4" placeholder="Mention your requirements (ITR, GST, Bookkeeping...)" required></textarea>
+                    
+                    <button type="submit" class="btn-neon interactive-element" style="width: 100%; justify-content: center;">Send Message</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Aditya. All Rights Reserved. | Tax & Accounting Specialist</p>
+    </footer>
+
+    <!-- JAVASCRIPT: DYNAMIC GLOW OUTLINE ON CLICK -->
+    <script>
+        // 1. ADD CLICK OUTLINE COLOR & GLOW EFFECT TO ALL BOXES & BUTTONS
+        document.querySelectorAll('.interactive-element, .glass-box, .btn-neon, .btn-outline, .form-input').forEach(element => {
+            element.addEventListener('click', function (e) {
+                // Remove glow from other elements if desired, or toggle
+                document.querySelectorAll('.active-glow').forEach(el => el.classList.remove('active-glow'));
+                
+                // Add high-tech neon outline glow to clicked element
+                this.classList.add('active-glow');
+                
+                e.stopPropagation();
+            });
+        });
+
+        // Clear glow when clicking empty background space
+        window.addEventListener('click', () => {
+            document.querySelectorAll('.active-glow').forEach(el => el.classList.remove('active-glow'));
+        });
+
+        // 2. QUICK ESTIMATOR CALCULATOR LOGIC
+        let totalPrice = 0;
+        function toggleService(box, price) {
+            const icon = box.querySelector('i');
+            if (box.dataset.selected === "true") {
+                box.dataset.selected = "false";
+                totalPrice -= price;
+                icon.style.color = "var(--text-gray)";
+            } else {
+                box.dataset.selected = "true";
+                totalPrice += price;
+                icon.style.color = "var(--primary-cyan)";
+            }
+            document.getElementById('total-price').innerText = `₹${totalPrice}`;
+        }
+
+        // 3. FORM SUBMISSION HANDLER
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            alert("Thank you! Aditya will contact you shortly.");
+        }
+    </script>
+</body>
